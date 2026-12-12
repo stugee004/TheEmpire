@@ -82,9 +82,19 @@ footer{{text-align:center;color:var(--mute);font:14px system-ui,sans-serif;paddi
 <footer>Figures are approximate. Text released under CC BY 4.0.<br><a class="btn top" href="#top">Back to top</a></footer>
 <script>
 const links=[...document.querySelectorAll("nav .btn")];
-const targets=links.map(l=>document.getElementById(l.dataset.t==="top"?"top":l.dataset.t));
-const io=new IntersectionObserver(es=>{{es.forEach(e=>{{if(e.isIntersecting){{links.forEach(l=>l.classList.toggle("on",l.dataset.t===(e.target.id)))}}}})}},{{rootMargin:"-30% 0px -60% 0px"}});
-targets.forEach(t=>t&&io.observe(t));
+function update(){{
+  let cur=links[0];
+  const line=window.innerHeight*0.35;
+  for(const l of links){{
+    if(l.dataset.t==="top")continue;
+    if(document.getElementById(l.dataset.t).getBoundingClientRect().top<=line)cur=l;
+  }}
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur=links[links.length-1];
+  links.forEach(l=>l.classList.toggle("on",l===cur));
+}}
+addEventListener("scroll",update,{{passive:true}});
+addEventListener("resize",update);
+update();
 </script>
 </body>
 </html>"""
